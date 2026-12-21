@@ -11,21 +11,21 @@
 # Enable services
 
 set -e
-export $APP_DIR
-mkdir $APP_DIR
+export APP_DIR="/opt/intent-app"
+sudo mkdir $APP_DIR
 cd $APP_DIR
 
 apt update  -y
 apt install -y git python3 python3-pip python3-venv nginx
 
-git clone  https://github.com/iam-veeramalla/Intent-classifier-model.git
+git clone  https://github.com/iam-veeramalla/Intent-classifier-model.git .
 
-pyhton -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 
-pyhton3 -m install -r requirements.txt
+python3 -m pip install -r requirements.txt
 
-pyhton3 model/train.py
+python3 model/train.py
 
 # configure gunicorn systemd service
 cat >/etc/systemd/system/intent_gunicorn.service <<'EOF'
